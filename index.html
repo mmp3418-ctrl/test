@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <title>النسر الذهبي | الطلب من الخارج والشحن الدولي</title>
+  <!-- Font Awesome 6 للأيقونات المتطورة -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ================================================================
+       إعدادات الخطوط والمتغيرات العالمية
+       ================================================================ */
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* الألوان الذهبية الأساسية */
+      --gold-1: #FFD700;
+      --gold-2: #D4AF37;
+      --gold-3: #B8860B;
+      --gold-4: #F0E68C;
+      --gold-5: #DAA520;
+
+      /* الألوان الداكنة */
+      --black-abyss: #020202;
+      --black-deep: #050505;
+      --black: #0A0A0A;
+      --dark-1: #0F0F0F;
+      --dark-2: #141414;
+      --dark-3: #1A1A1A;
+      --dark-4: #222222;
+      --dark-5: #2A2A2A;
+
+      /* ألوان النصوص */
+      --white: #FFFFFF;
+      --white-off: #F5F5F5;
+      --text-light: #E0E0E0;
+      --text-dim: #B0B0B0;
+      --text-muted: #888888;
+
+      /* تأثيرات */
+      --transition-fast: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-smooth: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+      /* الظلال */
+      --shadow-gold-sm: 0 4px 15px rgba(212, 175, 55, 0.2);
+      --shadow-gold-md: 0 10px 30px rgba(212, 175, 55, 0.3);
+      --shadow-gold-lg: 0 20px 50px rgba(212, 175, 55, 0.4);
+      --shadow-gold-xl: 0 30px 70px rgba(212, 175, 55, 0.5);
+      --shadow-black: 0 20px 40px rgba(0, 0, 0, 0.5);
+
+      /* الزجاج */
+      --glass-bg: rgba(20, 20, 20, 0.6);
+      --glass-bg-light: rgba(30, 30, 30, 0.5);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.06);
+      --glass-border-gold: 1px solid rgba(212, 175, 55, 0.2);
+      --backdrop-blur: blur(25px);
+      --backdrop-blur-heavy: blur(40px);
+
+      /* الزوايا */
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 30px;
+      --radius-xl: 40px;
+      --radius-full: 9999px;
+    }
+
+    /* ================================================================
+       إعدادات HTML و Body الأساسية
+       ================================================================ */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Segoe UI', 'Roboto', sans-serif;
+      background-color: var(--black-abyss);
+      color: var(--white);
+      line-height: 1.8;
+      direction: rtl;
+      text-align: right;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      position: relative;
+    }
+
+    /* ================================================================
+       شريط التمرير المخصص الفاخر
+       ================================================================ */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--black-deep);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold-3), var(--gold-1), var(--gold-3));
+      border-radius: 10px;
+      border: 2px solid var(--black-deep);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, var(--gold-2), var(--gold-4), var(--gold-2));
+    }
+
+    /* ================================================================
+       جسيمات الخلفية الذهبية
+       ================================================================ */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.4;
+    }
+
+    /* ================================================================
+       حاوية المحتوى الرئيسية
+       ================================================================ */
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================================================================
+       الأزرار الذهبية المتطورة
+       ================================================================ */
+    .btn-gold {
+      background: linear-gradient(135deg, #FFE55C 0%, #FFD700 25%, #D4AF37 50%, #B8860B 75%, #D4AF37 100%);
+      background-size: 200% 200%;
+      border: none;
+      color: #0A0A0A;
+      font-weight: 800;
+      padding: 16px 36px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.5s var(--transition-smooth);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+      z-index: 1;
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transition: left 0.7s;
+      z-index: 2;
+    }
+
+    .btn-gold:hover::before {
+      left: 100%;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 45px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255,255,255,0.4);
+      animation: none;
+      background-position: 100% 50%;
+    }
+
+    .btn-outline-gold {
+      background: transparent;
+      border: 2px solid var(--gold-2);
+      color: var(--gold-2);
+      font-weight: 700;
+      padding: 16px 36px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(10px);
+      background: rgba(212, 175, 55, 0.03);
+      transition: all 0.4s var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-outline-gold::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold-2);
+      opacity: 0;
+      transition: opacity 0.4s;
+      z-index: -1;
+      border-radius: var(--radius-full);
+    }
+
+    .btn-outline-gold:hover::after {
+      opacity: 1;
+    }
+
+    .btn-outline-gold:hover {
+      color: #000;
+      border-color: transparent;
+      box-shadow: var(--shadow-gold-lg);
+      transform: translateY(-4px);
+    }
+
+    /* ================================================================
+       عنوان الأقسام الفاخر
+       ================================================================ */
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 8px 22px;
+      border-radius: var(--radius-full);
+      color: var(--gold-1);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1.3;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFD700 30%, #D4AF37 60%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 4px 8px rgba(212, 175, 55, 0.3));
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .section-subtitle {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .golden-divider {
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-1), var(--gold-3), var(--gold-1), transparent);
+      margin: 20px auto 0;
+      border-radius: 5px;
+    }
+
+    /* ================================================================
+       الهيدر الزجاجي المتطور
+       ================================================================ */
+    header {
+      background: rgba(5, 5, 5, 0.75);
+      backdrop-filter: var(--backdrop-blur-heavy);
+      -webkit-backdrop-filter: var(--backdrop-blur-heavy);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      transition: all 0.4s var(--transition-smooth);
+    }
+
+    header.scrolled {
+      background: rgba(2, 2, 2, 0.9);
+      padding: 12px 0;
+      border-bottom-color: rgba(212, 175, 55, 0.3);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .logo-icon-wrap {
+      position: relative;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--gold-1), var(--gold-3), var(--gold-1));
+      animation: rotateLogo 4s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes rotateLogo {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .logo-icon-wrap i {
+      font-size: 1.8rem;
+      color: #000;
+      z-index: 1;
+      background: var(--gold-1);
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+
+    .logo-text {
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: linear-gradient(to bottom, #FFD700, #D4AF37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    /* ================================================================
+       قسم البطل HERO المتطور
+       ================================================================ */
+    .hero {
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 50%, rgba(212, 175, 55, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+        var(--black-abyss);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      filter: blur(150px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .hero-glow-1 {
+      background: var(--gold-2);
+      top: -200px;
+      right: -200px;
+      animation: heroFloat1 10s infinite alternate;
+    }
+
+    .hero-glow-2 {
+      background: var(--gold-3);
+      bottom: -200px;
+      left: -200px;
+      animation: heroFloat2 12s infinite alternate;
+    }
+
+    @keyframes heroFloat1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(80px, 60px) scale(1.2); }
+    }
+
+    @keyframes heroFloat2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-60px, -40px) scale(1.15); }
+    }
+
+    .hero-content {
+      text-align: center;
+      z-index: 3;
+      position: relative;
+      padding: 40px 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #FFF 0%, #FFE55C 20%, #FFD700 40%, #D4AF37 65%, #B8860B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 8px 25px rgba(212, 175, 55, 0.5));
+      letter-spacing: 2px;
+      margin-top: 30px;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.8vw, 1.4rem);
+      color: var(--text-dim);
+      margin-bottom: 40px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ================================================================
+       قسم من نحن المتطور
+       ================================================================ */
+    .about {
+      padding: 120px 0;
+      background: var(--dark-1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(212,175,55,0.05) 0%, transparent 70%);
+      top: -100px;
+      left: -100px;
+      border-radius: 50%;
+    }
+
+    .about-content {
+      max-width: 850px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-text p {
+      color: var(--text-dim);
+      font-size: 1.2rem;
+      line-height: 2.2;
+      margin-bottom: 25px;
+    }
+
+    .about-highlight-box {
+      background: rgba(20, 20, 20, 0.7);
+      backdrop-filter: var(--backdrop-blur);
+      border: var(--glass-border-gold);
+      border-radius: var(--radius-lg);
+      padding: 40px 35px;
+      margin-top: 40px;
+      transition: all 0.4s;
+    }
+
+    .about-highlight-box:hover {
+      border-color: rgba(212, 175, 55, 0.5);
+      box-shadow: var(--shadow-gold-sm);
+    }
+
+    .about-highlight-box h3 {
+      color: var(--gold-1);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .about-highlight-box h3 i {
+      font-size: 1.6rem;
+    }
+
+    /* ================================================================
+       قسم المتاجر العالمية المتطور
+       ================================================================ */
+    .partners {
+      padding: 120px 0;
+      background: var(--black-deep);
+      position: relative;
+    }
+
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      gap: 25px;
+    }
+
+    .store-card {
+      background: rgba(20, 20, 20, 0.7);
+      backdrop-filter: var(--backdrop-blur);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-md);
+      padding: 35px 15px;
+      text-align: center;
+      text-decoration: none;
+      color: #fff;
+      transition: all 0.5s var(--transition-bounce);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .store-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-md);
+      padding: 2px;
+      background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.5), rgba(212, 175, 55, 0.2), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .store-card:hover::before {
+      opacity: 1;
+    }
+
+    .store-card:hover {
+      transform: translateY(-12px) rotateX(5deg);
+      box-shadow: 0 35px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 175, 55, 0.15);
+      background: rgba(30, 30, 30, 0.8);
+    }
+
+    .store-icon-wrap {
+      width: 75px;
+      height: 75px;
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 2.2rem;
+      color: var(--gold-1);
+      transition: all 0.5s;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .store-card:hover .store-icon-wrap {
+      background: rgba(212, 175, 55, 0.2);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+      transform: scale(1.1);
+    }
+
+    .store-name {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .store-arrow {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--gold-2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s;
+    }
+
+    .store-card:hover .store-arrow {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================================================================
+       قسم الخدمات المتطور
+       ================================================================ */
+    .services {
+      padding: 120px 0;
+      background: var(--dark-1);
+      position: relative;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: rgba(18, 18, 18, 0.8);
+      backdrop-filter: var(--backdrop-blur);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 40px 30px;
+      transition: all 0.5s var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold-1), var(--gold-3), transparent);
+      transform: scaleX(0);
+      transition: transform 0.6s var(--transition-smooth);
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 50px rgba(212, 175, 55, 0.1);
+      background: rgba(25, 25, 25, 0.9);
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      color: var(--gold-1);
+      margin-bottom: 22px;
+      background: rgba(212, 175, 55, 0.08);
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      transition: all 0.5s;
+      border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(212, 175, 55, 0.18);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.25);
+      transform: rotateY(180deg);
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .service-number {
+      position: absolute;
+      top: 20px;
+      left: 25px;
+      font-size: 4rem;
+      font-weight: 900;
+      color: rgba(212, 175, 55, 0.04);
+      pointer-events: none;
+    }
+
+    /* ================================================================
+       قسم وسائل الدفع المتطور
+       ================================================================ */
+    .payment {
+      padding: 120px 0;
+      background: var(--black-deep);
+      position: relative;
+    }
+
+    .payment-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .payment-group {
+      background: rgba(20, 20, 20, 0.6);
+      backdrop-filter: var(--backdrop-blur);
+      border-radius: var(--radius-lg);
+      padding: 40px 30px;
+      border: var(--glass-border-gold);
+      transition: all 0.4s;
+    }
+
+    .payment-group:hover {
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: var(--shadow-gold-sm);
+    }
+
+    .payment-group h3 {
+      color: var(--gold-1);
+      margin-bottom: 25px;
+      font-size: 1.5rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .payment-box {
+      background: rgba(30, 30, 30, 0.6);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 16px 28px;
+      border-radius: var(--radius-full);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      transition: all 0.4s var(--transition-bounce);
+      color: #ddd;
+    }
+
+    .payment-box i {
+      color: var(--gold-1);
+      font-size: 1.7rem;
+      transition: transform 0.4s;
+    }
+
+    .payment-box:hover {
+      border-color: var(--gold-2);
+      background: rgba(212, 175, 55, 0.12);
+      box-shadow: var(--shadow-gold-sm);
+      transform: translateY(-5px);
+      color: #fff;
+    }
+
+    .payment-box:hover i {
+      transform: scale(1.2);
+    }
+
+    /* ================================================================
+       قسم المميزات المتطور
+       ================================================================ */
+    .features {
+      padding: 120px 0;
+      background: var(--dark-1);
+      position: relative;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-item {
+      background: rgba(18, 18, 18, 0.7);
+      backdrop-filter: var(--backdrop-blur);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 40px 25px;
+      text-align: center;
+      transition: all 0.5s var(--transition-bounce);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-item::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .feature-item:hover::after {
+      opacity: 1;
+    }
+
+    .feature-item i {
+      font-size: 3rem;
+      color: var(--gold-1);
+      margin-bottom: 18px;
+      transition: all 0.5s;
+      display: block;
+    }
+
+    .feature-item:hover i {
+      transform: scale(1.2) rotate(-10deg);
+      filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6));
+    }
+
+    .feature-item h4 {
+      font-size: 1.1rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .feature-item:hover {
+      border-color: rgba(212, 175, 55, 0.4);
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ================================================================
+       قسم اتصل بنا المتطور
+       ================================================================ */
+    .contact {
+      padding: 120px 0;
+      background: var(--black-deep);
+      position: relative;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-bottom: 35px;
+    }
+
+    .contact-link {
+      background: rgba(22, 22, 22, 0.7);
+      backdrop-filter: var(--backdrop-blur);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 18px 30px;
+      border-radius: var(--radius-full);
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: all 0.4s var(--transition-bounce);
+    }
+
+    .contact-link i {
+      color: var(--gold-1);
+      font-size: 1.5rem;
+      transition: transform 0.4s;
+    }
+
+    .contact-link:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold-2);
+      box-shadow: var(--shadow-gold-md);
+      transform: translateY(-6px);
+    }
+
+    .contact-link:hover i {
+      transform: scale(1.3) rotate(5deg);
+    }
+
+    .email-box {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .email-display {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(30, 30, 30, 0.6);
+      padding: 16px 30px;
+      border-radius: var(--radius-full);
+      color: var(--gold-1);
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* ================================================================
+       الفوتر المتطور
+       ================================================================ */
+    footer {
+      background: #010101;
+      text-align: center;
+      padding: 35px 20px;
+      color: #777;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      font-size: 0.95rem;
+    }
+
+    footer span {
+      color: var(--gold-2);
+      font-weight: 700;
+    }
+
+    /* ================================================================
+       تأثير الظهور التدريجي
+       ================================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================================================================
+       تجاوب كامل مع جميع الأجهزة
+       ================================================================ */
+    @media (max-width: 1200px) {
+      .payment-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .section-title {
+        font-size: 2.4rem;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .hero-desc {
+        font-size: 1rem;
+      }
+      .btn-gold, .btn-outline-gold {
+        padding: 14px 24px;
+        font-size: 0.9rem;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .stores-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-content {
+        padding: 0 15px;
+      }
+      .about-highlight-box {
+        padding: 30px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 15px;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      .stores-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-link {
+        padding: 14px 20px;
+        font-size: 0.9rem;
+      }
+      .payment-box {
+        padding: 12px 20px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       كانفاس الجسيمات الذهبية
+       ================================================================ -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ================================================================
+       الهيدر الزجاجي
+       ================================================================ -->
+  <header id="mainHeader">
+    <div class="container header-inner">
+      <div class="logo-area">
+        <div class="logo-icon-wrap">
+          <i class="fas fa-crown"></i>
+        </div>
+        <span class="logo-text">النسر الذهبي</span>
+      </div>
+      <div class="header-actions">
+        <a href="#contact" class="btn-outline-gold"><i class="fas fa-headset"></i> تواصل معنا</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       قسم البطل HERO
+       ================================================================ -->
+  <section class="hero" id="home">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-content">
+      <h1>النسر الذهبي</h1>
+      <p class="hero-desc">طلب من الخارج • شحن دولي سريع • خدمات رقمية متكاملة • ثقة وجودة لا تُضاهى</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-gold"><i class="fas fa-rocket"></i> ابدأ طلبك الآن</a>
+        <a href="#about" class="btn-outline-gold"><i class="fas fa-building"></i> عن الشركة</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       قسم من نحن
+       ================================================================ -->
+  <section class="about reveal" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">من نحن</span>
+        <h2 class="section-title">النسر الذهبي للخدمات الدولية</h2>
+        <div class="golden-divider"></div>
+      </div>
+      <div class="about-content">
+        <div class="about-text reveal">
+          <p>النسر الذهبي هو وسيط موثوق يقدم خدمات الطلب من الخارج، الشحن الدولي، والخدمات الرقمية بجودة عالية وثقة مطلقة. نضمن لك تجربة سلسة وآمنة مع فريق دعم متخصص يعمل على مدار الساعة طوال أيام الأسبوع.</p>
+          <p>نتعامل مع أكبر المتاجر والمنصات العالمية لنوفر لك أفضل المنتجات بأفضل الأسعار، مع أنظمة تتبع متطورة لضمان وصول طلباتك بأمان تام إلى باب منزلك.</p>
+        </div>
+        <div class="about-highlight-box reveal">
+          <h3><i class="fas fa-gem"></i> قيمنا الأساسية</h3>
+          <p style="color: var(--text-dim); font-size: 1.05rem; line-height: 2;">نضع ثقتك وجودة خدماتنا في مقدمة أولوياتنا. نؤمن بأن النجاح يبدأ من رضا العميل، ولهذا نقدم خدمات استثنائية تتجاوز التوقعات، مع الالتزام بأعلى معايير الأمان والموثوقية والسرعة في تنفيذ جميع الطلبات.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       قسم المتاجر العالمية
+       ================================================================ -->
+  <section class="partners reveal" id="partners">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">المتاجر</span>
+        <h2 class="section-title">المتاجر العالمية</h2>
+        <p class="section-subtitle">نتعامل مع أكبر المتاجر والمنصات حول العالم لنوفر لك كل ما تحتاجه</p>
+        <div class="golden-divider"></div>
+      </div>
+      <div class="stores-grid">
+        <!-- المتاجر مع روابط حقيقية -->
+        <a href="https://shein.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fas fa-tshirt"></i></div>
+          <span class="store-name">SHEIN</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+        <a href="https://jarir.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fas fa-book"></i></div>
+          <span class="store-name">جرير</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+        <a href="https://aliexpress.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fas fa-shopping-cart"></i></div>
+          <span class="store-name">AliExpress</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+        <a href="https://amazon.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fab fa-amazon"></i></div>
+          <span class="store-name">Amazon</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+        <a href="https://binance.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fas fa-coins"></i></div>
+          <span class="store-name">Binance</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+        <a href="https://alibaba.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fas fa-boxes"></i></div>
+          <span class="store-name">Alibaba</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+        <a href="https://1688.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fas fa-store"></i></div>
+          <span class="store-name">1688</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+        <a href="https://copart.com" target="_blank" class="store-card reveal" rel="noopener noreferrer">
+          <div class="store-icon-wrap"><i class="fas fa-car"></i></div>
+          <span class="store-name">Copart</span>
+          <span class="store-arrow"><i class="fas fa-arrow-left"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       قسم الخدمات
+       ================================================================ -->
+  <section class="services reveal" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">خدماتنا</span>
+        <h2 class="section-title">باقة خدماتنا المتكاملة</h2>
+        <p class="section-subtitle">نقدم لك حلولاً شاملة تغطي جميع احتياجاتك المحلية والدولية بجودة واحترافية عالية</p>
+        <div class="golden-divider"></div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal"><span class="service-number">01</span><div class="service-icon"><i class="fas fa-plane-departure"></i></div><h3>سياحة وسفر</h3><p>برامج سياحية متكاملة ومخصصة حول العالم بأفضل الأسعار والعروض الحصرية</p></div>
+        <div class="service-card reveal"><span class="service-number">02</span><div class="service-icon"><i class="fas fa-hotel"></i></div><h3>حجز فنادق</h3><p>أفضل العروض الفندقية في جميع الوجهات العالمية مع إمكانية الإلغاء المجاني</p></div>
+        <div class="service-card reveal"><span class="service-number">03</span><div class="service-icon"><i class="fas fa-ticket-alt"></i></div><h3>تذاكر طيران</h3><p>حجز تذاكر الطيران بأفضل الأسعار التنافسية على جميع خطوط الطيران العالمية</p></div>
+        <div class="service-card reveal"><span class="service-number">04</span><div class="service-icon"><i class="fas fa-shipping-fast"></i></div><h3>شحن دولي</h3><p>خدمات شحن سريعة وآمنة ومضمونة مع تتبع لحظي لشحنتك حتى وصولها</p></div>
+        <div class="service-card reveal"><span class="service-number">05</span><div class="service-icon"><i class="fas fa-credit-card"></i></div><h3>بطاقات دفع دولية</h3><p>بطاقات دفع افتراضية ومادية للاستخدام المحلي والعالمي بمرونة وأمان عالي</p></div>
+        <div class="service-card reveal"><span class="service-number">06</span><div class="service-icon"><i class="fas fa-globe"></i></div><h3>طلب من مواقع عالمية</h3><p>نوفر لك خدمة الشراء من أي موقع حول العالم وشحن مشترياتك مباشرة إلى باب منزلك</p></div>
+        <div class="service-card reveal"><span class="service-number">07</span><div class="service-icon"><i class="fas fa-gift"></i></div><h3>بطاقات هدايا وألعاب</h3><p>بطاقات هدايا رقمية لمختلف المنصات والألعاب العالمية مع خصومات وعروض حصرية</p></div>
+        <div class="service-card reveal"><span class="service-number">08</span><div class="service-icon"><i class="fas fa-mobile-alt"></i></div><h3>شحن رصيد دولي</h3><p>شحن رصيد لجميع شبكات الاتصال في كافة الدول بأسعار منافسة وسرعة فائقة</p></div>
+        <div class="service-card reveal"><span class="service-number">09</span><div class="service-icon"><i class="fab fa-bitcoin"></i></div><h3>تحويل USDT</h3><p>تحويل العملات الرقمية بسهولة وأمان مع أفضل أسعار الصرف والعمولة المنخفضة</p></div>
+        <div class="service-card reveal"><span class="service-number">10</span><div class="service-icon"><i class="fas fa-headset"></i></div><h3>خدمة عملاء 24/7</h3><p>دعم فني واحترافي متواصل على مدار الساعة طوال أيام الأسبوع لخدمتك</p></div>
+        <div class="service-card reveal"><span class="service-number">11</span><div class="service-icon"><i class="fas fa-box-open"></i></div><h3>تجميع الطلبات</h3><p>تجميع طلباتك المتعددة في شحنة واحدة لتوفير كبير في تكاليف الشحن الدولي</p></div>
+        <div class="service-card reveal"><span class="service-number">12</span><div class="service-icon"><i class="fas fa-map-marker-alt"></i></div><h3>تتبع حتى باب البيت</h3><p>متابعة لحظية لشحناتك مع إشعارات فورية حتى استلامها عند باب منزلك</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       قسم وسائل الدفع
+       ================================================================ -->
+  <section class="payment reveal" id="payment">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">الدفع</span>
+        <h2 class="section-title">خيارات الدفع المتاحة</h2>
+        <p class="section-subtitle">نوفر لك خيارات دفع متعددة وآمنة لتناسب احتياجاتك المحلية والدولية</p>
+        <div class="golden-divider"></div>
+      </div>
+      <div class="payment-container">
+        <div class="payment-group reveal">
+          <h3><i class="fas fa-map-marker-alt"></i> وسائل دفع محلية</h3>
+          <div class="payment-methods">
+            <div class="payment-box"><i class="fas fa-wallet"></i> ادفع لي</div>
+            <div class="payment-box"><i class="fas fa-mobile-alt"></i> موبي كاش</div>
+            <div class="payment-box"><i class="fas fa-money-bill-wave"></i> P Pay</div>
+            <div class="payment-box"><i class="fas fa-check-circle"></i> يسر باي</div>
+          </div>
+        </div>
+        <div class="payment-group reveal">
+          <h3><i class="fas fa-globe"></i> وسائل دفع دولية</h3>
+          <div class="payment-methods">
+            <div class="payment-box"><i class="fab fa-cc-mastercard"></i> ماستر كارد</div>
+            <div class="payment-box"><i class="fab fa-cc-visa"></i> فيزا</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       قسم المميزات
+       ================================================================ -->
+  <section class="features reveal" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">المميزات</span>
+        <h2 class="section-title">لماذا تختار النسر الذهبي؟</h2>
+        <p class="section-subtitle">نضع ثقتك وجودة خدماتنا في مقدمة أولوياتنا لنقدم لك تجربة فريدة ومميزة</p>
+        <div class="golden-divider"></div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item reveal"><i class="fas fa-tags"></i><h4>أسعار منافسة وعروض حصرية</h4></div>
+        <div class="feature-item reveal"><i class="fas fa-user-tie"></i><h4>خدمة احترافية ومخصصة</h4></div>
+        <div class="feature-item reveal"><i class="fas fa-shield-alt"></i><h4>أمان وموثوقية تامة</h4></div>
+        <div class="feature-item reveal"><i class="fas fa-credit-card"></i><h4>خيارات دفع متعددة وآمنة</h4></div>
+        <div class="feature-item reveal"><i class="fas fa-tachometer-alt"></i><h4>سرعة فائقة في الطلب والتوصيل</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       قسم اتصل بنا
+       ================================================================ -->
+  <section class="contact reveal" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">تواصل</span>
+        <h2 class="section-title">اتصل بنا</h2>
+        <p class="section-subtitle">فريق خدمة العملاء جاهز للرد على استفساراتكم على مدار الساعة</p>
+        <div class="golden-divider"></div>
+      </div>
+      <div class="contact-grid">
+        <!-- رابط الهاتف: يفتح تطبيق الاتصال مباشرة -->
+        <a href="tel:0944225284" class="contact-link reveal"><i class="fas fa-phone-alt"></i> 0944225284</a>
+<a href="https://wa.me/218944225284" target="_blank" class="contact-link reveal" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> واتساب مباشر</a>
+        <!-- رابط خرائط جوجل -->
+        <a href="https://maps.app.goo.gl/YQt5rgV1ECthe8EW6?g_st=ic" target="_blank" class="contact-link reveal" rel="noopener noreferrer"><i class="fas fa-map-marker-alt"></i> موقعنا على الخريطة</a>
+        <!-- رابط فيسبوك -->
+        <a href="https://www.facebook.com/share/14eFfEzUwPg/?mibextid=wwXIfr" target="_blank" class="contact-link reveal" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i> تابعنا على فيسبوك</a>
+      </div>
+      <div class="email-box reveal">
+        <div class="email-display">
+          <i class="fas fa-envelope"></i> info@goldeneagle.com
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       الفوتر
+       ================================================================ -->
+  <footer>
+    <p>جميع الحقوق محفوظة © 2025 <span>النسر الذهبي</span> للخدمات الدولية</p>
+  </footer>
+
+  <!-- ================================================================
+       كود JavaScript المتطور
+       ================================================================ -->
+  <script>
+    (function() {
+      // ============================================================
+      // جسيمات الخلفية الذهبية
+      // ============================================================
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationId;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = document.documentElement.scrollHeight;
+      }
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+        reset() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 2 + 0.5;
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.speedY = (Math.random() - 0.5) * 0.3;
+          this.opacity = Math.random() * 0.4 + 0.1;
+          this.fadeDirection = Math.random() > 0.5 ? 1 : -1;
+        }
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.opacity += this.fadeDirection * 0.003;
+          if (this.opacity >= 0.5 || this.opacity <= 0.05) {
+            this.fadeDirection *= -1;
+          }
+          if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+            this.reset();
+          }
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+          ctx.fill();
+        }
+      }
+
+      function initParticles() {
+        particles = [];
+        const particleCount = Math.min(80, Math.floor(window.innerWidth / 15));
+        for (let i = 0; i < particleCount; i++) {
+          particles.push(new Particle());
+        }
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        // رسم خطوط رفيعة بين الجسيمات القريبة
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(212, 175, 55, ${0.06 * (1 - dist / 120)})`;
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+          }
+        }
+        animationId = requestAnimationFrame(animateParticles);
+      }
+
+      resizeCanvas();
+      initParticles();
+      animateParticles();
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      });
+
+      // تحديث ارتفاع الكانفاس عند التمرير
+      let scrollTimeout;
+      window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+          canvas.height = document.documentElement.scrollHeight;
+        }, 100);
+      });
+
+      // ============================================================
+      // تأثير الهيدر عند التمرير
+      // ============================================================
+      const header = document.getElementById('mainHeader');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 80) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      // ============================================================
+      // تأثير الظهور التدريجي عند التمرير
+      // ============================================================
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // ============================================================
+      // إضافة تأثير النقر على روابط التنقل
+      // ============================================================
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            const headerHeight = header.offsetHeight;
+            const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
